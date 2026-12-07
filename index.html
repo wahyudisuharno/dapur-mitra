@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dapur Mitra</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6F3;--card:#fff;--text:#1B2A2F;--muted:#64747A;--line:#DCE1DD;--accent:#0F6E6E;--onaccent:#fff;--star:#E39A0B;--dng:#C0392B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11191C;--card:#1A2428;--text:#E7ECEA;--muted:#92A2A8;--line:#2B3A40;--accent:#4FC3C3;--onaccent:#0B1416;--star:#F2B23A;--dng:#FF7A6B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11191C;--card:#1A2428;--text:#E7ECEA;--muted:#92A2A8;--line:#2B3A40;--accent:#4FC3C3;--onaccent:#0B1416;--star:#F2B23A;--dng:#FF7A6B;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-weight:500}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.pri{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+button.dng{color:var(--dng)}
+.hd{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 14px}
+.tabs button.on{border-color:var(--accent);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tools input,.tools select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.tools input{flex:1;min-width:150px}
+.card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.rk{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.rk.r1{background:#E8B931;color:#3A2A00;border-color:#E8B931}
+.rk.r2{background:#C3CBD0;color:#26333A;border-color:#C3CBD0}
+.rk.r3{background:#C98A55;color:#2E1B0A;border-color:#C98A55}
+.bd{flex:1;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top b{font-size:16px}
+.badge{font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.rt{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px;align-items:center}
+.rt>span{color:var(--muted)}
+.stars{letter-spacing:2px;white-space:nowrap}
+.stars i{font-style:normal;color:var(--line)}
+.stars i.on{color:var(--star)}
+.cat{font-size:13px;margin-top:6px;color:var(--muted)}
+.sc{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.sc b{font-size:30px;line-height:1}
+.sc small{color:var(--muted)}
+.sc .no{font-size:13px;color:var(--muted)}
+.sc a{font-size:13px;color:var(--accent);font-weight:600}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.sum b{font-size:19px;display:block}
+.scroll{overflow-x:auto}
+a.btn{display:inline-block;text-decoration:none;border-radius:8px;padding:7px 14px;font-weight:600;background:#178347;color:#fff}
+a.btn.sm{padding:2px 9px;font-size:12px;margin-left:6px}
+a.btn:hover{background:#126B3A}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 14px}
+.grp summary{cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:8px;list-style:none}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary::before{content:"▸";color:var(--muted)}
+.grp[open] summary::before{content:"▾"}
+.grp summary b{font-size:16px}
+.grp summary button{margin-left:auto;padding:4px 10px;font-size:13px}
+.jr{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.jr>div:first-child{flex:1;min-width:0}
+.jp{text-align:right;font-weight:600;white-space:nowrap}
+.jp small{color:var(--muted);font-weight:400}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.st .d{width:9px;height:9px;border-radius:50%;background:#999}
+.st .d.ok{background:#1E9E5A}
+.st .d.dp{background:#E0A21A}
+.st .d.bl{background:#E0574A}
+.ir{display:grid;grid-template-columns:1fr 64px 104px 34px;gap:6px;margin-top:6px}
+.ir input{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0;width:100%}
+.ir button{padding:4px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.empty{padding:28px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);padding:18px;width:min(460px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin:0 0 10px;font-size:18px}
+label{display:block;font-size:13px;color:var(--muted);margin-top:9px}
+label input,label select,label textarea{display:block;width:100%;margin-top:3px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.rrow>span:first-child{font-size:14px}
+.sin{display:flex}
+.sb{border:0;background:none;padding:2px 4px;font-size:28px;line-height:1;color:var(--line)}
+.sb.on{color:var(--star)}
+@media (max-width:520px){.card{flex-wrap:wrap}.sc{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}
+.menu{position:relative;margin-bottom:14px}
+#mbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-size:16px;padding:10px 14px}
+#mlist{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#mlist[hidden]{display:none}
+#mlist button{display:block;width:100%;text-align:left;border:0;background:none;padding:12px;border-radius:8px;font-size:15px}
+#mlist button.on{background:var(--bg);font-weight:700;color:var(--accent)}
+.st .d.nw{background:#3B82C4}
+.jchk{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:4px}
+.jg{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+.ck{display:flex;align-items:center;gap:6px;margin:0;padding:4px 0;font-size:14px;color:var(--text)}
+.ck input{display:inline-block;width:auto;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.big{font-size:17px;padding:12px 14px!important}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;text-align:left}
+.tile b{font-size:26px;line-height:1.1}
+.tile span{color:var(--muted);font-size:13px}
+.hg{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+.hr{display:block;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px}
+.hr .hint{display:block;margin:0}
+.tile.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.tile.on span{color:var(--onaccent);opacity:.9}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.grid2 .card{margin:0}
+.acts{display:flex;gap:6px;margin-top:10px}
+#selbar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
+.selbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;margin-top:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.isi{margin:6px 0;padding-left:18px;font-size:14px}
+.isi li{margin:2px 0}
+.ir2{display:grid;grid-template-columns:1fr 70px 34px;gap:6px;margin-top:6px}
+.ir2 input{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0;width:100%}
+.ir2 button{padding:4px}
+.pkr{display:grid;grid-template-columns:1fr auto 34px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.stp{display:flex;align-items:center;gap:8px}
+.stp button{padding:2px 10px;font-size:18px}
+.pksum{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px;line-height:1.6}
+.tn{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:var(--bg)}
+.tn.sm{width:40px;height:40px}
+.ph{display:grid;place-items:center;font-weight:700;color:var(--muted);border:1px solid var(--line)}
+.ths{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.nm{flex:1;min-width:0}
+.cimg{width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px;background:var(--bg);display:block}
+.imgbox{display:flex;gap:12px;align-items:center;margin-top:6px}
+.pv{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;font-size:12px;font-weight:400;text-align:center;padding:0}
+.pv.ph{padding:6px}
+.imgbtn{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.pimg{width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:10px;background:var(--bg);display:block;margin-bottom:8px}
+.zb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+div.zb{cursor:default}
+.zimg{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:8px;display:block;background:var(--bg)}
+.ppv{width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid var(--line);display:block;background:var(--bg)}
+.ppv.ph{padding:28px 6px;text-align:center;color:var(--muted);font-size:13px;font-weight:400}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Dapur Mitra<small>Kelola orderan, klien, dan mitra catering</small></h1>
+</header>
+<nav class="menu" id="menu">
+  <button id="mbtn" aria-haspopup="true" aria-expanded="false" aria-controls="mlist" onclick="toggleMenu()"><span aria-hidden="true">☰</span> <b id="mname">Beranda</b></button>
+  <div id="mlist" hidden>
+    <button data-t="home" class="on" onclick="setTab('home')">Beranda</button>
+    <button data-t="rank" onclick="setTab('rank')">Peringkat mitra</button>
+    <button data-t="jenis" onclick="setTab('jenis')">Jenis pesanan</button>
+    <button data-t="pes" onclick="setTab('pes')">Data pesanan</button>
+    <button data-t="klien" onclick="setTab('klien')">Klien</button>
+    <button data-t="ord" onclick="setTab('ord')">Orderan masuk</button>
+  </div>
+</nav>
+<main id="main"></main>
+</div>
+<dialog id="dlg"></dialog>
+
+<script>
+var KEY="peringkat_mitra_v1",KAT=["Makanan","Minuman","Snack","Jajanan","Sayuran","Lainnya"],tab="home",fk="semua",sortBy="avg",q="",R={rasa:0,respon:0,harga:0};
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fm(n){return String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function rp(n){return "Rp"+fm(n)}
+function fmtIn(el){var d=el.value.replace(/\D/g,"");el.value=d?fm(d):""}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function today(){return new Date().toISOString().slice(0,10)}
+function tgl(d){return d?new Date(d+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"-"}
+function seed(){return{
+mitra:[
+{id:"m1",nama:"Warung Bu Sari (contoh)",kat:"Makanan",wa:"081234567890",alamat:"Sleman",rasa:5,respon:4,harga:3,cat:"Nasi kotak dan lauk"},
+{id:"m2",nama:"Es Teh Pak Joko (contoh)",kat:"Minuman",wa:"",alamat:"Yogyakarta",rasa:4,respon:5,harga:4,cat:""},
+{id:"m3",nama:"Kue Basah Bu Rina (contoh)",kat:"Snack",wa:"081298765432",alamat:"Bantul",rasa:5,respon:3,harga:4,cat:"Risol dan lemper"},
+{id:"m4",nama:"Sayur Mas Agus (contoh)",kat:"Sayuran",wa:"",alamat:"Pasar Beringharjo",rasa:3,respon:4,harga:5,cat:""},
+{id:"m5",nama:"Jajanan Mbah Ti (contoh)",kat:"Jajanan",wa:"",alamat:"Kotagede",rasa:4,respon:4,harga:5,cat:"Jajan pasar"}],
+pes:[
+{id:"p1",nama:"Nasi kotak ayam",kat:"Makanan",mitra:"m1",jml:50,harga:22000,tgl:today(),cat:"Pengajian"},
+{id:"p2",nama:"Es teh manis",kat:"Minuman",mitra:"m2",jml:100,harga:3000,tgl:today(),cat:""},
+{id:"p3",nama:"Risol mayo",kat:"Snack",mitra:"m3",jml:80,harga:3500,tgl:today(),cat:""}]}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.mitra&&d.pes){if(!d.jenis)d.jenis=fromPes(d.pes);return mig(d)}}catch(e){}var s=seed();s.jenis=fromPes(s.pes).concat([{id:uid(),nama:"Nasi kuning",kat:"Makanan",satuan:"porsi",harga:20000,cat:""},{id:uid(),nama:"Kopi susu",kat:"Minuman",satuan:"gelas",harga:12000,cat:""},{id:uid(),nama:"Klepon",kat:"Jajanan",satuan:"pcs",harga:2500,cat:""},{id:uid(),nama:"Bayam",kat:"Sayuran",satuan:"ikat",harga:5000,cat:""}]);return mig(s)}
+function mig(d){if(!d.ord){d.ord=(d.inv||[]).map(function(v){v.status=v.status||"Baru";return v})}delete d.inv;delete d.usaha;if(!d.klien){d.klien=[];d.ord.forEach(function(v){if(v.pel&&!d.klien.some(function(k){return k.nama.toLowerCase()===v.pel.toLowerCase()}))d.klien.push({id:uid(),nama:v.pel,wa:v.wa||"",alamat:v.alm||"",cat:""})})}
+  if(!d.v2){d.v2=1;[["Nasi goreng","Makanan","porsi",18000],["Nasi ayam","Makanan","porsi",22000],["Nasi kotak","Makanan","box",25000],["Air mineral 250 ml","Minuman","pcs",2000]].forEach(function(r){if(!d.jenis.some(function(j){return j.kat===r[1]&&j.nama.toLowerCase()===r[0].toLowerCase()}))d.jenis.push({id:uid(),nama:r[0],kat:r[1],satuan:r[2],harga:r[3],cat:""})})}
+  if(!d.paket){d.paket=[];[["Nasi Box Hemat","Paket Nasi Box",25000,[["Nasi ayam","Makanan","porsi",22000,1],["Air mineral 250 ml","Minuman","pcs",2000,1]]],["Nasi Box Spesial","Paket Nasi Box",30000,[["Nasi kuning","Makanan","porsi",20000,1],["Es teh manis","Minuman","gelas",3000,1],["Klepon","Jajanan","pcs",2500,2]]],["Snack Box A","Paket Snack",15000,[["Risol mayo","Snack","pcs",3500,2],["Klepon","Jajanan","pcs",2500,2],["Air mineral 250 ml","Minuman","pcs",2000,1]]],["Snack Box B","Paket Snack",25000,[["Risol mayo","Snack","pcs",3500,3],["Klepon","Jajanan","pcs",2500,3],["Es teh manis","Minuman","gelas",3000,1]]],["Paket Jajanan Pasar","Paket Jajanan",15000,[["Klepon","Jajanan","pcs",2500,4],["Es teh manis","Minuman","gelas",3000,1]]]].forEach(function(r){d.paket.push({id:uid(),nama:r[0],tipe:r[1],harga:r[2],cat:"",isi:r[3].map(function(i){return{j:ensJ(d,i[0],i[1],i[2],i[3]),jml:i[4]}})})})}  if(!d.v3){d.v3=1;
+    var J=function(n,k,s,h){return ensJ(d,n,k,s,h)};
+    var g=J("Nasi gudeg komplit","Makanan","porsi",22000),bp=J("Buah potong","Lainnya","pcs",3000),am=J("Air mineral 250 ml","Minuman","pcs",2000),
+      ge=J("Getuk","Jajanan","pcs",2500),ce=J("Cenil","Jajanan","porsi",3000),ga=J("Gatot","Jajanan","porsi",3000),lu=J("Lupis","Jajanan","porsi",3500),kl=J("Klepon","Jajanan","pcs",2500),
+      ki=J("Kipo","Snack","pcs",2000),ya=J("Yangko","Snack","pcs",1500),ja=J("Jadah tempe","Snack","pcs",3000);
+    [["Nasi Gudeg Box","Paket Nasi Box",28000,"Menu makanan khas Yogyakarta",[[g,1],[bp,1],[am,1]]],
+     ["Jajan Pasar Kotagede","Paket Jajanan",20000,"Jajan pasar khas Kotagede",[[ge,2],[ce,1],[ga,1],[lu,1],[kl,2]]],
+     ["Snack Khas Kotagede","Paket Snack",20000,"Camilan khas Kotagede: kipo, yangko, jadah tempe",[[ki,4],[ya,4],[ja,1],[am,1]]]].forEach(function(r){
+      if(!d.paket.some(function(p){return p.nama===r[0]}))d.paket.push({id:uid(),nama:r[0],tipe:r[1],harga:r[2],cat:r[3],isi:r[4].map(function(i){return{j:i[0],jml:i[1]}})})});
+    [["Warung Gudeg Bu Sumi (contoh)","Makanan","081200000001","Kotagede, Yogyakarta",5,4,3,"Contoh mitra gudeg dan nasi box",[g,bp]],
+     ["Jajan Pasar Mbah Darmi (contoh)","Jajanan","081200000002","Pasar Kotagede, Yogyakarta",4,4,5,"Contoh mitra jajan pasar",[ge,ce,ga,lu,kl]],
+     ["Camilan Kipo Bu Warsi (contoh)","Snack","081200000003","Kotagede, Yogyakarta",5,3,4,"Contoh mitra kipo, yangko, dan jadah tempe",[ki,ya,ja]]].forEach(function(r){
+      if(!d.mitra.some(function(m){return m.nama===r[0]}))d.mitra.push({id:uid(),nama:r[0],kat:r[1],wa:r[2],alamat:r[3],rasa:r[4],respon:r[5],harga:r[6],cat:r[7],jenis:r[8]})})}
+
+  return d}
+function ensJ(d,n,k,s,h){var j=d.jenis.filter(function(x){return x.nama.toLowerCase()===n.toLowerCase()})[0];if(!j){j={id:uid(),nama:n,kat:k,satuan:s,harga:h,cat:""};d.jenis.push(j)}return j.id}
+function fromPes(list){var seen={},out=[];list.forEach(function(p){var k=p.kat+"|"+p.nama.toLowerCase();if(!seen[k]){seen[k]=1;out.push({id:uid(),nama:p.nama,kat:p.kat,satuan:"porsi",harga:p.harga,cat:""})}});return out}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+var S=load(),qj="";
+function mt(id){return S.mitra.filter(function(m){return m.id===id})[0]}
+function ps(id){return S.pes.filter(function(p){return p.id===id})[0]}
+function avg(m){var v=[m.rasa,m.respon,m.harga].filter(function(x){return x>0});return v.length?v.reduce(function(a,b){return a+b},0)/v.length:0}
+function fmt(n){return n.toFixed(1).replace(".",",")}
+function sv(m,k){return k==="avg"?avg(m):m[k]}
+function stars(n){var r=Math.round(n),h='<span class="stars" role="img" aria-label="'+(n?fmt(n)+' dari 5 bintang':'belum dinilai')+'">';for(var i=1;i<=5;i++)h+='<i class="'+(i<=r?"on":"")+'">★</i>';return h+'</span>'}
+function katOpts(sel,all){return (all?'<option value="semua"'+(sel==="semua"?" selected":"")+'>Semua kategori</option>':"")+KAT.map(function(k){return '<option'+(k===sel?" selected":"")+'>'+k+'</option>'}).join("")}
+var PG={home:"Beranda",rank:"Peringkat mitra",jenis:"Jenis pesanan",pes:"Data pesanan",klien:"Klien",ord:"Orderan masuk"};
+function toggleMenu(f){var l=$("#mlist"),o=typeof f==="boolean"?f:l.hidden;l.hidden=!o;$("#mbtn").setAttribute("aria-expanded",String(o))}
+document.addEventListener("click",function(e){if(!e.target.closest("#menu"))toggleMenu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")toggleMenu(false)});
+function setTab(t){if(t==="ordl"){osub="daftar";t="ord"}tab=t;var k=t==="ordview"?"ord":t;document.querySelectorAll("#mlist button").forEach(function(b){b.classList.toggle("on",b.dataset.t===k)});$("#mname").textContent=PG[k];toggleMenu(false);window.scrollTo(0,0);render()}
+function render(){if(tab==="home")viewHome();else if(tab==="rank")viewRank();else if(tab==="jenis")viewJenis();else if(tab==="klien")viewKlien();else if(tab==="ord")viewOrd();else if(tab==="ordview")viewOrdDet();else viewPes()}
+
+function viewRank(){
+  var so=[["avg","Rata-rata"],["rasa","Rasa"],["respon","Respon"],["harga","Harga"]];
+  $("#main").innerHTML='<div class="tools"><input placeholder="Cari mitra atau jenis pesanan" value="'+esc(q)+'" oninput="q=this.value;lst()" aria-label="Cari mitra"><select onchange="fk=this.value;lst()" aria-label="Kategori">'+katOpts(fk,true)+'</select><select onchange="sortBy=this.value;lst()" aria-label="Urutkan">'+so.map(function(o){return '<option value="'+o[0]+'"'+(sortBy===o[0]?" selected":"")+'>Urut: '+o[1]+'</option>'}).join("")+'</select></div><div id="lst"></div><p class="hint">Harga: bintang 5 berarti paling terjangkau. Nilai rata-rata dihitung dari kriteria yang sudah diisi.</p>';
+  lst()}
+function lst(){
+  var list=S.mitra.filter(function(m){return (fk==="semua"||m.kat===fk)&&(m.nama+" "+m.alamat+" "+(m.jenis||[]).map(function(id){return (jn(id)||{}).nama||""}).join(" ")).toLowerCase().indexOf(q.toLowerCase())>-1});
+  list.sort(function(a,b){return sv(b,sortBy)-sv(a,sortBy)||avg(b)-avg(a)||a.nama.localeCompare(b.nama)});
+  if(!list.length){$("#lst").innerHTML='<div class="empty">Belum ada mitra yang cocok. Tambah mitra lewat menu Data pesanan, sub menu Mitra.</div>';return}
+  var n=0,h="";
+  list.forEach(function(m){var a=avg(m),ranked=sv(m,sortBy)>0;if(ranked)n++;
+    var np=S.pes.filter(function(p){return p.mitra===m.id}).length;
+    h+='<div class="card"><div class="rk'+(ranked&&n<=3?" r"+n:"")+'" aria-label="Peringkat">'+(ranked?n:"-")+'</div><div class="bd"><div class="top"><b>'+esc(m.nama)+'</b><span class="badge">'+esc(m.kat)+'</span></div><div class="meta">'+esc(m.alamat||"Alamat belum diisi")+' · '+(m.wa?"WA "+esc(m.wa):"No. WA belum diisi")+' · '+np+' pesanan</div>'+
+    '<div class="rt"><span>Rasa</span>'+stars(m.rasa)+'<span>Respon</span>'+stars(m.respon)+'<span>Harga</span>'+stars(m.harga)+'</div>'+mChips(m)+(m.cat?'<div class="cat">'+esc(m.cat)+'</div>':'')+'</div>'+
+    '<div class="sc">'+(a?'<div><b>'+fmt(a)+'</b> <small>/ 5</small></div>':'<span class="no">Belum dinilai</span>')+'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">'+(m.wa?'<a class="btn" target="_blank" rel="noopener" href="'+hub(m)+'">Hubungi</a>':'<button onclick="editMitra(\''+m.id+'\')">Tambah no. WA</button>')+'<button onclick="editMitra(\''+m.id+'\')">Nilai / ubah</button></div></div></div>'});
+  $("#lst").innerHTML=h}
+function waNum(w){var d=String(w||"").replace(/\D/g,"");if(d.charAt(0)==="0")d="62"+d.slice(1);else if(d.charAt(0)==="8")d="62"+d;return d}
+function hub(m){return "https://wa.me/"+waNum(m.wa)+"?text="+encodeURIComponent("Halo "+m.nama+", saya ingin menanyakan pesanan. Terima kasih.")}
+
+
+function viewJenis(){if(jsub==="paket"){viewPaket();return}
+  var h=jNav()+'<div class="tools"><input id="qj" placeholder="Cari jenis pesanan" value="'+esc(qj)+'" oninput="qj=this.value;viewJenis();var i=$(\'#qj\');i.focus();i.setSelectionRange(qj.length,qj.length)" aria-label="Cari jenis pesanan"><button class="pri" onclick="editJenis()">Tambah jenis</button></div>';
+  KAT.forEach(function(k){
+    var all=S.jenis.filter(function(j){return j.kat===k}),list=all.filter(function(j){return (j.nama+" "+j.cat).toLowerCase().indexOf(qj.toLowerCase())>-1}).sort(function(a,b){return a.nama.localeCompare(b.nama)});
+    if(qj&&!list.length)return;
+    h+='<details class="grp" open><summary><b>'+k+'</b><span class="badge">'+all.length+' jenis</span><button onclick="event.preventDefault();event.stopPropagation();editJenis(\'\',\''+k+'\')">Tambah</button></summary>';
+    if(!list.length)h+='<p class="hint" style="padding:0 0 12px">Belum ada jenis di kategori ini.</p>';
+    list.forEach(function(j){var c=S.pes.filter(function(p){return p.kat===j.kat&&p.nama.toLowerCase()===j.nama.toLowerCase()}).length;
+      h+='<div class="jr">'+thumb(j)+'<div class="nm"><b>'+esc(j.nama)+'</b><div class="hint">'+c+'x dipesan'+mNames(j.id)+(j.cat?' · '+esc(j.cat):'')+'</div></div><div class="jp">'+rp(j.harga)+' <small>/ '+esc(j.satuan||"unit")+'</small></div><button onclick="editJenis(\''+j.id+'\')">Ubah</button></div>'});
+    h+='</details>'});
+  if(!/<details/.test(h))h+='<div class="empty">Tidak ada jenis pesanan yang cocok.</div>';
+  $("#main").innerHTML=h}
+function jn(id){return S.jenis.filter(function(j){return j.id===id})[0]}
+function editJenis(id,kat){var j=id?jn(id):{nama:"",kat:kat||(fk==="semua"?"Makanan":fk),satuan:"porsi",harga:0,cat:""};JIMG=j.img||"";
+  openD('<h2>'+(id?"Ubah jenis pesanan":"Tambah jenis pesanan")+'</h2><label>Nama jenis pesanan<input id="j_nama" value="'+esc(j.nama)+'" placeholder="Nasi kotak ayam"></label><div class="two"><label>Kategori<select id="j_kat">'+katOpts(j.kat)+'</select></label><label>Satuan<input id="j_sat" list="dl_sat" value="'+esc(j.satuan)+'"></label></div><datalist id="dl_sat"><option>porsi</option><option>pcs</option><option>gelas</option><option>box</option><option>kg</option><option>ikat</option></datalist><label>Harga standar (Rp)<input id="j_hg" inputmode="numeric" oninput="fmtIn(this)" value="'+fm(j.harga)+'"></label><label>Catatan<input id="j_ct" value="'+esc(j.cat)+'"></label><div class="hint" style="margin-top:12px">Gambar (opsional)</div><div class="imgbox"><div id="j_prev"></div><div class="imgbtn"><button type="button" onclick="document.getElementById(\'j_file\').click()">Pilih gambar</button><button type="button" id="j_del" class="dng" onclick="JIMG=\'\';prevImg()">Hapus gambar</button></div></div><input id="j_file" type="file" accept="image/*" hidden onchange="pickImg(this)"><p class="hint">Di HP pilih dari galeri, di PC atau laptop pilih file gambar. Gambar otomatis dikecilkan.</p><p class="hint" id="j_hint"></p><div class="foot">'+(id?'<button class="dng" onclick="delJenis(\''+id+'\')">Hapus</button>':'')+'<button onclick="closeD()">Batal</button><button class="pri" onclick="saveJenis(\''+(id||"")+'\')">Simpan</button></div>');prevImg()}
+function saveJenis(id){var nm=$("#j_nama").value.trim();if(!nm){$("#j_nama").focus();return}
+  var j=id?jn(id):{id:uid()},oi=j.img;j.nama=nm;j.img=JIMG;j.kat=$("#j_kat").value;j.satuan=$("#j_sat").value.trim();j.harga=num("j_hg");j.cat=$("#j_ct").value.trim();
+  if(!id)S.jenis.push(j);
+  if(!save()){if(id)j.img=oi;else S.jenis.pop();$("#j_hint").textContent="Penyimpanan perangkat penuh. Gambar terlalu banyak atau terlalu besar, coba hapus gambar lain.";return}
+  closeD();render()}
+function delJenis(id){ask("Hapus jenis pesanan ini? Data pesanan yang sudah tercatat tidak ikut terhapus.",function(){S.jenis=S.jenis.filter(function(j){return j.id!==id});S.mitra.forEach(function(m){m.jenis=(m.jenis||[]).filter(function(x){return x!==id})});S.paket.forEach(function(p){p.isi=p.isi.filter(function(x){return x.j!==id})});save();render()})}
+function pickJ(){var v=$("#p_nama").value.trim().toLowerCase(),j=S.jenis.filter(function(x){return x.nama.toLowerCase()===v})[0];if(!j)return;$("#p_kat").value=j.kat;if(!num("p_hg"))$("#p_hg").value=fm(j.harga)}
+
+function jChecks(sel){var h='<div class="hint" style="margin-top:12px">Jenis pesanan yang disediakan</div><div class="jchk" id="f_jenis">';
+  if(!S.jenis.length)h+='<p class="hint" style="margin:6px 0">Belum ada jenis pesanan. Tambahkan dulu di menu Jenis pesanan.</p>';
+  KAT.forEach(function(k){var l=S.jenis.filter(function(j){return j.kat===k});if(!l.length)return;h+='<div class="jg">'+k+'</div>';
+    l.forEach(function(j){h+='<label class="ck"><input type="checkbox" value="'+j.id+'"'+(sel.indexOf(j.id)>-1?" checked":"")+'> '+esc(j.nama)+'</label>'})});
+  return h+'</div>'}
+function mChips(m){var l=(m.jenis||[]).map(function(id){return jn(id)}).filter(Boolean);
+  if(!l.length)return '<div class="cat">Jenis pesanan belum dipilih</div>';
+  return '<div class="chips">'+l.map(function(j){return '<span class="chip">'+esc(j.nama)+'</span>'}).join("")+'</div>'}
+function mNames(id){var l=S.mitra.filter(function(m){return (m.jenis||[]).indexOf(id)>-1}).map(function(m){return esc(m.nama)});return l.length?' · Mitra: '+l.join(", "):""}
+
+var cur="",OV=null,fs="semua",osub="katalog",cf="semua",bud=0,SEL=[],TIPE=["Nominal Harga","Paket Snack","Paket Nasi Box","Paket Jajanan"],TH={"Nominal Harga":"Ketik harga, lihat paket yang sesuai","Paket Snack":"Snack box dan kue","Paket Nasi Box":"Nasi kotak dan lauk","Paket Jajanan":"Jajan pasar"},TK={"Paket Snack":"Snack","Paket Nasi Box":"Makanan","Paket Jajanan":"Jajanan"},STS=["Baru","Diproses","Siap kirim","Selesai","Batal"],SC={"Baru":"nw","Diproses":"dp","Siap kirim":"dp","Selesai":"ok","Batal":"bl"},PC={"Lunas":"ok","DP":"dp","Belum dibayar":"bl"};
+function itemHint(){return OV.tipe==="Nominal Harga"?"Isi paket atau keterangan, jumlah porsi, nominal per porsi (Rp)":OV.tipe?OV.tipe+": jenis pesanan, jumlah, harga satuan (Rp)":"Daftar pesanan: jenis pesanan, jumlah, harga satuan (Rp)"}
+function jOpts(){if(OV.tipe==="Nominal Harga")return "";var k=TK[OV.tipe],l=S.jenis.filter(function(j){return !k||j.kat===k});if(!l.length)l=S.jenis;return l.map(function(j){return '<option value="'+esc(j.nama)+'">'+esc(j.kat)+'</option>'}).join("")}
+function od(id){return S.ord.filter(function(v){return v.id===id})[0]}
+function hit(v){var sub=v.items.reduce(function(a,i){return a+i.jml*i.harga},0),tot=Math.max(0,sub-v.diskon+v.ongkir);return{sub:sub,tot:tot,sisa:Math.max(0,tot-v.dp)}}
+function pay(v){var h=hit(v);return h.tot>0&&h.sisa===0?"Lunas":v.dp>0?"DP":"Belum dibayar"}
+function dot(c,t){return '<span class="st"><i class="d '+c+'"></i>'+t+'</span>'}
+function nextNo(t){var ym=t.slice(0,7).replace("-",""),mx=0;S.ord.forEach(function(v){if(v.no.indexOf("ORD-"+ym+"-")===0)mx=Math.max(mx,parseInt(v.no.slice(-3),10)||0)});return "ORD-"+ym+"-"+String(mx+1).padStart(3,"0")}
+
+function viewOrdList(){
+  var act=S.ord.filter(function(v){return v.status!=="Selesai"&&v.status!=="Batal"}),nv=act.reduce(function(a,v){return a+hit(v).tot},0),sisa=act.reduce(function(a,v){return a+hit(v).sisa},0);
+  var h=ordNav()+'<div class="sum"><div><b>'+S.ord.filter(function(v){return (v.status||"Baru")==="Baru"}).length+'</b>orderan baru</div><div><b>'+act.length+'</b>belum selesai</div><div><b>'+rp(nv)+'</b>nilai berjalan</div><div><b>'+rp(sisa)+'</b>belum dibayar</div></div>';
+  h+='<div class="tools"><select onchange="fs=this.value;viewOrdList()" aria-label="Status orderan"><option value="semua">Semua status</option>'+STS.map(function(s){return '<option'+(fs===s?" selected":"")+'>'+s+'</option>'}).join("")+'</select><button class="pri" onclick="editOrd()">Orderan baru</button></div>';
+  var list=S.ord.filter(function(v){return fs==="semua"||(v.status||"Baru")===fs});
+  list.sort(function(a,b){var x=(a.status==="Selesai"||a.status==="Batal")?1:0,y=(b.status==="Selesai"||b.status==="Batal")?1:0;return x-y||(x?(b.tglA||"").localeCompare(a.tglA||""):(a.tglA||"").localeCompare(b.tglA||""))});
+  if(!list.length)h+='<div class="empty">Belum ada orderan masuk. Klik Orderan baru untuk mencatat pesanan dari pelanggan.</div>';
+  list.forEach(function(v){var t=hit(v),st=v.status||"Baru",p=pay(v);
+    h+='<div class="card"><div class="bd"><div class="top"><b>'+esc(v.pel)+'</b>'+dot(SC[st],st)+'</div><div class="meta">'+(v.tipe?'<span class="badge">'+esc(v.tipe)+'</span> ':'')+esc(v.no)+' · '+esc(v.acara||"Tanpa nama acara")+' · '+tgl(v.tglA)+'</div><div class="meta">'+v.items.length+' jenis pesanan · '+dot(PC[p],p)+'</div></div><div class="sc"><b style="font-size:20px">'+rp(t.tot)+'</b><button onclick="showOrd(\''+v.id+'\')">Lihat</button></div></div>'});
+  $("#main").innerHTML=h}
+function showOrd(id){cur=id;osub="daftar";setTab("ordview")}
+function waLink(v){var t=hit(v),s="Halo "+v.pel+", orderan Anda ("+v.no+") sudah kami terima"+(v.acara?" untuk acara "+v.acara+" tanggal "+tgl(v.tglA):"")+".\n\n";
+  v.items.forEach(function(i,n){s+=(n+1)+". "+i.nama+" "+fm(i.jml)+" x "+rp(i.harga)+" = "+rp(i.jml*i.harga)+"\n"+(i.isi?"   Isi: "+i.isi+"\n":"")});
+  s+="\nTotal: "+rp(t.tot)+(v.dp?"\nDP: "+rp(v.dp):"")+"\nSisa pembayaran: "+rp(t.sisa)+"\n\nTerima kasih.";
+  return "https://wa.me/"+waNum(v.wa)+"?text="+encodeURIComponent(s)}
+function sup(nama){var j=S.jenis.filter(function(x){return x.nama.toLowerCase()===nama.toLowerCase()})[0];if(!j)return "";
+  var l=S.mitra.filter(function(m){return (m.jenis||[]).indexOf(j.id)>-1}).sort(function(a,b){return avg(b)-avg(a)});
+  if(!l.length)return '<div class="hint">Belum ada mitra untuk jenis ini</div>';
+  return '<div class="hint">Mitra: '+l.map(function(m){return esc(m.nama)+(avg(m)?' ('+fmt(avg(m))+'★)':'')+(m.wa?' <a class="btn sm" target="_blank" rel="noopener" href="'+hub(m)+'">Hubungi</a>':'')}).join(" · ")+'</div>'}
+function trow(l,r,bold){return '<div class="jr" style="border:0;padding:3px 0"><span>'+l+'</span><span'+(bold?' style="font-weight:700"':'')+'>'+r+'</span></div>'}
+function viewOrdDet(){var v=od(cur);if(!v){setTab("ord");return}
+  var t=hit(v),p=pay(v),st=v.status||"Baru",
+  h='<div class="tools"><button onclick="setTab(\'ord\')">Kembali</button><button onclick="editOrd(\''+v.id+'\')">Ubah</button>'+(v.wa?'<a class="btn" target="_blank" rel="noopener" href="'+waLink(v)+'">Hubungi klien</a>':'')+'<button class="dng" onclick="delOrd(\''+v.id+'\')">Hapus</button></div>';
+  h+='<div class="card" style="display:block"><div class="top"><b style="font-size:18px">'+esc(v.pel)+'</b>'+dot(SC[st],st)+'</div><div class="meta">'+(v.tipe?'<span class="badge">'+esc(v.tipe)+'</span> ':'')+esc(v.no)+' · masuk '+tgl(v.tgl)+'</div>'+
+  '<div class="rt" style="margin-top:8px"><span>Acara</span><b>'+esc(v.acara||"-")+'</b><span>Tanggal acara</span><b>'+tgl(v.tglA)+'</b><span>Alamat kirim</span><span style="color:var(--text)">'+esc(v.alm||"-")+'</span><span>WhatsApp</span><span style="color:var(--text)">'+esc(v.wa||"-")+'</span></div></div>';
+  h+='<div class="card" style="display:block"><div class="hint" style="margin:0 0 8px">Status orderan</div><div class="seg">'+STS.map(function(s){return '<button class="'+(s===st?"on":"")+'" aria-pressed="'+(s===st)+'" onclick="setSt(\''+v.id+'\',\''+s+'\')">'+s+'</button>'}).join("")+'</div></div>';
+  h+='<div class="scroll" style="margin-bottom:10px"><table><tr><th>Jenis pesanan</th><th>Jumlah</th><th>Harga</th><th>Subtotal</th></tr>';
+  v.items.forEach(function(i){h+='<tr><td><b>'+esc(i.nama)+'</b>'+(i.isi?'<div class="hint">Isi: '+esc(i.isi)+'</div>':'')+sup(i.nama)+'</td><td>'+fm(i.jml)+'</td><td>'+rp(i.harga)+'</td><td>'+rp(i.jml*i.harga)+'</td></tr>'});
+  h+='</table></div><div class="card" style="display:block">'+trow("Subtotal",rp(t.sub))+(v.diskon?trow("Diskon","-"+rp(v.diskon)):"")+(v.ongkir?trow("Ongkir",rp(v.ongkir)):"")+trow("Total",rp(t.tot),1)+(v.dp?trow("DP dibayar",rp(v.dp)):"")+trow("Sisa pembayaran",rp(t.sisa),1)+'<div style="margin-top:6px">'+dot(PC[p],p)+'</div>'+(v.cat?'<div class="cat">Catatan: '+esc(v.cat)+'</div>':'')+'</div>';
+  $("#main").innerHTML=h}
+function setSt(id,s){od(id).status=s;save();render()}
+function editOrd(id,tipe,jids){var d=today();
+  OV=id?JSON.parse(JSON.stringify(od(id))):{id:"",no:nextNo(d),tgl:d,pel:"",wa:"",alm:"",acara:"",tglA:d,items:pre(jids),diskon:0,ongkir:0,dp:0,cat:"",status:"Baru",tipe:tipe||""};
+  openD('<h2>'+(id?"Ubah orderan":"Orderan baru")+(OV.tipe?" · "+OV.tipe:"")+'</h2><div class="two"><label>Nomor orderan<input id="v_no" value="'+esc(OV.no)+'"></label><label>Tanggal masuk<input id="v_tgl" type="date" value="'+esc(OV.tgl)+'"></label></div><label>Nama klien<input id="v_pel" list="dl_kl" oninput="pickK()" value="'+esc(OV.pel)+'"></label><datalist id="dl_kl">'+S.klien.map(function(k){return '<option value="'+esc(k.nama)+'">'}).join("")+'</datalist><div class="two"><label>No. WhatsApp<input id="v_wa" inputmode="tel" value="'+esc(OV.wa)+'"></label><label>Alamat kirim<input id="v_alm" value="'+esc(OV.alm)+'"></label></div><div class="two"><label>Acara<input id="v_ac" placeholder="Aqiqah, wisuda, rapat" value="'+esc(OV.acara)+'"></label><label>Tanggal acara / kirim<input id="v_ta" type="date" value="'+esc(OV.tglA)+'"></label></div>'+
+  '<p class="hint" style="margin-top:12px">'+itemHint()+'</p><div id="v_items"></div><datalist id="dl_ij">'+jOpts()+'</datalist><button style="margin-top:8px" onclick="addRow()">Tambah baris</button>'+
+  '<div class="two"><label>Diskon (Rp)<input id="v_dis" inputmode="numeric" value="'+fm(OV.diskon)+'" oninput="fmtIn(this);calcI()"></label><label>Ongkir (Rp)<input id="v_ong" inputmode="numeric" value="'+fm(OV.ongkir)+'" oninput="fmtIn(this);calcI()"></label></div>'+
+  '<div class="two"><label>DP dibayar (Rp)<input id="v_dp" inputmode="numeric" value="'+fm(OV.dp)+'" oninput="fmtIn(this);calcI()"></label><label>Status<select id="v_st">'+STS.map(function(s){return '<option'+(s===OV.status?" selected":"")+'>'+s+'</option>'}).join("")+'</select></label></div><label>Catatan<input id="v_ct" value="'+esc(OV.cat)+'"></label><p class="hint" id="v_sum"></p><div class="foot"><button onclick="closeD()">Batal</button><button class="pri" onclick="saveOrd()">Simpan</button></div>');
+  $("#dlg").style.width="min(620px,94vw)";rowsI()}
+function rowsI(){var h="";OV.items.forEach(function(it,i){h+='<div class="ir"><input list="dl_ij" placeholder="'+(OV.tipe==="Nominal Harga"?"Isi paket / keterangan":"Jenis pesanan")+'" value="'+esc(it.nama)+'" oninput="rowN('+i+',this.value)" aria-label="Jenis pesanan"><input id="ij_'+i+'" inputmode="numeric" value="'+fm(it.jml)+'" oninput="fmtIn(this);rowV('+i+',\'jml\',this.value)" aria-label="Jumlah"><input id="ih_'+i+'" inputmode="numeric" value="'+fm(it.harga)+'" oninput="fmtIn(this);rowV('+i+',\'harga\',this.value)" aria-label="Harga satuan"><button class="dng" onclick="delRow('+i+')" aria-label="Hapus baris">✕</button></div>'});$("#v_items").innerHTML=h;calcI()}
+function rowN(i,v){OV.items[i].nama=v;var j=S.jenis.filter(function(x){return x.nama.toLowerCase()===v.trim().toLowerCase()})[0];if(j&&!OV.items[i].harga){OV.items[i].harga=j.harga;$("#ih_"+i).value=fm(j.harga)}calcI()}
+function rowV(i,k,v){OV.items[i][k]=parseInt(String(v).replace(/\D/g,""),10)||0;calcI()}
+function addRow(){OV.items.push({nama:"",jml:1,harga:0});rowsI()}
+function delRow(i){if(OV.items.length>1)OV.items.splice(i,1);rowsI()}
+function calcI(){OV.diskon=num("v_dis");OV.ongkir=num("v_ong");OV.dp=num("v_dp");var t=hit(OV);$("#v_sum").textContent="Subtotal "+rp(t.sub)+" · Total "+rp(t.tot)+" · Sisa pembayaran "+rp(t.sisa)}
+function saveOrd(){var pel=$("#v_pel").value.trim();if(!pel){$("#v_pel").focus();return}
+  var its=OV.items.filter(function(i){return i.nama.trim()&&i.jml>0});if(!its.length){$("#v_sum").textContent="Isi minimal satu baris pesanan dengan jumlah lebih dari 0.";return}
+  calcI();OV.no=$("#v_no").value.trim()||OV.no;OV.tgl=$("#v_tgl").value||OV.tgl;OV.pel=pel;OV.wa=$("#v_wa").value.trim();OV.alm=$("#v_alm").value.trim();OV.acara=$("#v_ac").value.trim();OV.tglA=$("#v_ta").value||OV.tgl;OV.cat=$("#v_ct").value.trim();OV.status=$("#v_st").value;
+  OV.items=its.map(function(i){return{nama:i.nama.trim(),jml:i.jml,harga:i.harga,isi:i.isi||""}});if(!klByName(pel))S.klien.push({id:uid(),nama:pel,wa:OV.wa,alamat:OV.alm,cat:""});
+  if(OV.id){S.ord=S.ord.map(function(v){return v.id===OV.id?OV:v})}else{OV.id=uid();S.ord.push(OV)}
+  SEL=[];save();closeD();showOrd(OV.id)}
+function delOrd(id){ask("Hapus orderan ini?",function(){S.ord=S.ord.filter(function(v){return v.id!==id});save();setTab("ord")})}
+
+var sub="pes",qh="",qk="";
+function subNav(){return '<div class="seg" style="margin-bottom:12px" role="group" aria-label="Sub menu data pesanan"><button class="'+(sub==="pes"?"on":"")+'" aria-pressed="'+(sub==="pes")+'" onclick="sub=\'pes\';render()">Pesanan</button><button class="'+(sub==="mitra"?"on":"")+'" aria-pressed="'+(sub==="mitra")+'" onclick="sub=\'mitra\';render()">Mitra</button></div>'}
+function viewPes(){
+  var h=subNav();
+  if(sub==="mitra"){
+    var lm=S.mitra.filter(function(m){return fk==="semua"||m.kat===fk}).sort(function(a,b){return a.nama.localeCompare(b.nama)});
+    h+='<div class="tools"><select onchange="fk=this.value;viewPes()" aria-label="Kategori">'+katOpts(fk,true)+'</select><button class="pri" onclick="editMitra()">Tambah mitra</button></div>';
+    if(!lm.length)h+='<div class="empty">Belum ada mitra. Klik Tambah mitra untuk menambahkan.</div>';
+    lm.forEach(function(m){var a=avg(m);
+      h+='<div class="card"><div class="bd"><div class="top"><b>'+esc(m.nama)+'</b><span class="badge">'+esc(m.kat)+'</span></div><div class="meta">'+esc(m.alamat||"Alamat belum diisi")+' · '+(m.wa?"WA "+esc(m.wa):"No. WA belum diisi")+' · '+(m.jenis||[]).length+' jenis pesanan</div></div><div class="sc">'+(a?'<div><b style="font-size:20px">'+fmt(a)+'</b> <small>/ 5</small></div>':'<span class="no">Belum dinilai</span>')+'<button onclick="editMitra(\''+m.id+'\')">Ubah</button></div></div>'});
+    $("#main").innerHTML=h;return}
+  var list=S.pes.filter(function(p){return fk==="semua"||p.kat===fk}).sort(function(a,b){return (b.tgl||"").localeCompare(a.tgl||"")});
+  var tot=list.reduce(function(a,p){return a+p.jml*p.harga},0);
+  h+='<div class="sum"><div><b>'+list.length+'</b>pesanan</div><div><b>'+rp(tot)+'</b>total nilai</div></div><div class="tools"><select onchange="fk=this.value;viewPes()" aria-label="Kategori">'+katOpts(fk,true)+'</select><button class="pri" onclick="editPes()">Tambah pesanan</button></div>';
+  if(!list.length)h+='<div class="empty">Belum ada pesanan. Klik Tambah pesanan untuk mencatat.</div>';
+  list.forEach(function(p){var m=mt(p.mitra);
+    h+='<div class="card"><div class="bd"><div class="top"><b>'+esc(p.nama)+'</b><span class="badge">'+esc(p.kat)+'</span></div><div class="meta">'+tgl(p.tgl)+' · '+(m?esc(m.nama):"Mitra belum dipilih")+(m&&m.wa?' <a class="btn sm" target="_blank" rel="noopener" href="'+hub(m)+'">Hubungi</a>':'')+'</div><div class="meta">'+fm(p.jml)+' × '+rp(p.harga)+(p.cat?' · '+esc(p.cat):'')+'</div></div><div class="sc"><b style="font-size:18px">'+rp(p.jml*p.harga)+'</b><button onclick="editPes(\''+p.id+'\')">Ubah</button></div></div>'});
+  $("#main").innerHTML=h}
+
+function kl(id){return S.klien.filter(function(k){return k.id===id})[0]}
+function klByName(n){n=String(n||"").trim().toLowerCase();return S.klien.filter(function(k){return k.nama.toLowerCase()===n})[0]}
+function viewKlien(){
+  var h='<div class="tools"><input id="qk" placeholder="Cari klien" value="'+esc(qk)+'" oninput="qk=this.value;viewKlien();var i=$(\'#qk\');i.focus();i.setSelectionRange(qk.length,qk.length)" aria-label="Cari klien"><button class="pri" onclick="editKlien()">Tambah klien</button></div>';
+  var list=S.klien.filter(function(k){return (k.nama+" "+(k.wa||"")+" "+(k.alamat||"")).toLowerCase().indexOf(qk.toLowerCase())>-1}).sort(function(a,b){return a.nama.localeCompare(b.nama)});
+  if(!list.length)h+='<div class="empty">Belum ada klien yang cocok. Klien juga otomatis tercatat saat Anda membuat orderan baru.</div>';
+  list.forEach(function(k){var os=S.ord.filter(function(v){return v.pel.toLowerCase()===k.nama.toLowerCase()}),tot=os.reduce(function(a,v){return a+hit(v).tot},0);
+    h+='<div class="card"><div class="bd"><b>'+esc(k.nama)+'</b><div class="meta">'+(k.wa?"WA "+esc(k.wa):"No. WA belum diisi")+(k.alamat?' · '+esc(k.alamat):'')+'</div><div class="meta">'+os.length+' orderan · '+rp(tot)+(k.cat?' · '+esc(k.cat):'')+'</div></div><div class="sc" style="gap:8px">'+(k.wa?'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+waNum(k.wa)+'?text='+encodeURIComponent("Halo "+k.nama+", ")+'">Hubungi</a>':'')+'<button onclick="editKlien(\''+k.id+'\')">Ubah</button></div></div>'});
+  $("#main").innerHTML=h}
+function editKlien(id){var k=id?kl(id):{nama:"",wa:"",alamat:"",cat:""};
+  openD('<h2>'+(id?"Ubah klien":"Tambah klien")+'</h2><label>Nama klien / pemesan<input id="k_nama" value="'+esc(k.nama)+'"></label><div class="two"><label>No. WhatsApp<input id="k_wa" inputmode="tel" value="'+esc(k.wa)+'"></label><label>Alamat<input id="k_al" value="'+esc(k.alamat)+'"></label></div><label>Catatan<input id="k_ct" placeholder="Instansi, kebiasaan pesan, dan lainnya" value="'+esc(k.cat)+'"></label><p class="hint" id="k_hint"></p><div class="foot">'+(id?'<button class="dng" onclick="delKlien(\''+id+'\')">Hapus</button>':'')+'<button onclick="closeD()">Batal</button><button class="pri" onclick="saveKlien(\''+(id||"")+'\')">Simpan</button></div>')}
+function saveKlien(id){var nm=$("#k_nama").value.trim();if(!nm){$("#k_nama").focus();return}
+  var ex=klByName(nm);if(ex&&ex.id!==id){$("#k_hint").textContent="Nama klien ini sudah ada.";return}
+  var k=id?kl(id):{id:uid()},old=id?k.nama:"";k.nama=nm;k.wa=$("#k_wa").value.trim();k.alamat=$("#k_al").value.trim();k.cat=$("#k_ct").value.trim();
+  if(old&&old!==nm)S.ord.forEach(function(v){if(v.pel.toLowerCase()===old.toLowerCase())v.pel=nm});
+  if(!id)S.klien.push(k);save();closeD();render()}
+function delKlien(id){ask("Hapus klien ini? Orderan yang sudah tercatat tidak ikut terhapus.",function(){S.klien=S.klien.filter(function(k){return k.id!==id});save();render()})}
+function pickK(){var k=klByName($("#v_pel").value);if(!k)return;if(!$("#v_wa").value.trim())$("#v_wa").value=k.wa||"";if(!$("#v_alm").value.trim())$("#v_alm").value=k.alamat||""}
+
+function viewHome(){$("#main").innerHTML='<div class="tools"><input id="qh" type="search" class="big" placeholder="Cari jenis pesanan, pesanan, mitra, atau klien" value="'+esc(qh)+'" oninput="qh=this.value;homeRes()" aria-label="Pencarian"></div><div id="hres"></div>';homeRes()}
+function homeRes(){var q=qh.trim().toLowerCase(),box=$("#hres");
+  if(!q){var act=S.ord.filter(function(v){return v.status!=="Selesai"&&v.status!=="Batal"}).length,T=[["Mitra",S.mitra.length,"rank"],["Jenis pesanan",S.jenis.length,"jenis"],["Klien",S.klien.length,"klien"],["Orderan aktif",act,"ordl"]];
+    box.innerHTML='<div class="tiles">'+T.map(function(t){return '<button class="tile" onclick="setTab(\''+t[2]+'\')"><b>'+t[1]+'</b><span>'+t[0]+'</span></button>'}).join("")+'</div><p class="hint">Ketik di kolom pencarian untuk mencari jenis pesanan, pesanan, mitra, klien, atau orderan masuk.</p>';return}
+  function has(a){return a.join(" ").toLowerCase().indexOf(q)>-1}
+  var G=[
+   ["Jenis pesanan","jenis",S.jenis.filter(function(j){return has([j.nama,j.kat,j.cat||"",j.satuan||""])}).map(function(j){return{id:j.id,t:j.nama,s:j.kat+" · "+rp(j.harga)+" / "+(j.satuan||"unit")}})],
+   ["Pesanan","pes",S.pes.filter(function(p){return has([p.nama,p.kat,p.cat||"",(mt(p.mitra)||{}).nama||""])}).map(function(p){return{id:p.id,t:p.nama,s:p.kat+" · "+tgl(p.tgl)+((mt(p.mitra)||{}).nama?" · "+mt(p.mitra).nama:"")}})],
+   ["Mitra","mitra",S.mitra.filter(function(m){return has([m.nama,m.alamat||"",m.kat,m.wa||"",m.cat||"",(m.jenis||[]).map(function(id){return (jn(id)||{}).nama||""}).join(" ")])}).map(function(m){return{id:m.id,t:m.nama,s:m.kat+" · "+(m.alamat||"alamat belum diisi")}})],
+   ["Klien","klien",S.klien.filter(function(k){return has([k.nama,k.wa||"",k.alamat||"",k.cat||""])}).map(function(k){return{id:k.id,t:k.nama,s:(k.wa?"WA "+k.wa:"No. WA belum diisi")+(k.alamat?" · "+k.alamat:"")}})],
+   ["Orderan masuk","ord",S.ord.filter(function(v){return has([v.no,v.pel,v.acara||"",v.items.map(function(i){return i.nama}).join(" ")])}).map(function(v){return{id:v.id,t:v.pel+" · "+v.no,s:(v.acara||"Tanpa nama acara")+" · "+tgl(v.tglA)+" · "+(v.status||"Baru")}})]];
+  var h="",n=0;
+  G.forEach(function(g){if(!g[2].length)return;n+=g[2].length;h+='<div class="hg">'+g[0]+' ('+g[2].length+')</div>';
+    g[2].slice(0,6).forEach(function(r){h+='<button class="hr" onclick="homeGo(\''+g[1]+'\',\''+r.id+'\')"><b>'+esc(r.t)+'</b><span class="hint">'+esc(r.s)+'</span></button>'});
+    if(g[2].length>6)h+='<p class="hint">dan '+(g[2].length-6)+' lainnya. Persempit kata kunci.</p>'});
+  box.innerHTML=n?h:'<div class="empty">Tidak ada hasil untuk “'+esc(qh.trim())+'”.</div>'}
+function homeGo(t,id){if(t==="jenis")editJenis(id);else if(t==="pes")editPes(id);else if(t==="mitra")editMitra(id);else if(t==="klien")editKlien(id);else showOrd(id)}
+
+function pre(j){if(j&&j.length&&typeof j[0]==="object")return j;var l=(j||[]).map(function(id){return jn(id)}).filter(Boolean).map(function(x){return{nama:x.nama,jml:1,harga:x.harga}});return l.length?l:[{nama:"",jml:1,harga:0}]}
+function ordNav(){return '<div class="seg" style="margin-bottom:12px" role="group" aria-label="Sub menu orderan masuk"><button class="'+(osub==="katalog"?"on":"")+'" aria-pressed="'+(osub==="katalog")+'" onclick="osub=\'katalog\';render()">Pilih jenis pesanan</button><button class="'+(osub==="daftar"?"on":"")+'" aria-pressed="'+(osub==="daftar")+'" onclick="osub=\'daftar\';render()">Daftar orderan</button></div>'}
+function viewOrd(){if(osub==="daftar"){viewOrdList();return}
+  var F=["semua"].concat(TIPE);
+  var h=ordNav()+'<div class="hint" style="margin:0 0 6px">Pilih kelompok untuk melihat paket dan jenis pesanan yang tersedia. Untuk Nominal Harga, ketik harganya agar paket yang sesuai tampil beserta isinya.</div><div class="tiles" style="margin-bottom:12px">'+F.map(function(f){var on=cf===f;return '<button class="tile'+(on?" on":"")+'" aria-pressed="'+on+'" onclick="setCf(\''+f+'\')"><b style="font-size:16px">'+(f==="semua"?"Semua":f)+'</b><span>'+(f==="semua"?"Tampilkan semua jenis":TH[f])+'</span></button>'}).join("")+'</div>';
+  if(cf==="Nominal Harga")h+='<div class="tools"><input id="bud" inputmode="numeric" placeholder="Ketik nominal harga per paket (Rp)" value="'+(bud?fm(bud):"")+'" oninput="fmtIn(this);bud=num(\'bud\');katRes()" aria-label="Nominal harga per paket"></div>';
+  h+='<div id="katres"></div><div id="selbar"></div>';
+  $("#main").innerHTML=h;katRes()}
+function setCf(f){cf=f;render()}
+function togSel(id){var i=SEL.indexOf(id);if(i>-1)SEL.splice(i,1);else SEL.push(id);katRes()}
+function selBar(){var n=SEL.length;$("#selbar").innerHTML=n?'<div class="selbar"><span><b>'+n+'</b> jenis dipilih</span><span><button onclick="SEL=[];katRes()">Kosongkan</button> <button class="pri" onclick="editOrd(\'\',\'\',SEL)">Buat orderan</button></span></div>':""}
+
+var jsub="jenis",PE=null,PK=null,PT=["Paket Snack","Paket Nasi Box","Paket Jajanan"];
+function pk(id){return S.paket.filter(function(p){return p.id===id})[0]}
+function hj(id){return (jn(id)||{}).harga||0}
+function jNama(id){return (jn(id)||{}).nama||"(jenis dihapus)"}
+function jByName(n){n=String(n||"").trim().toLowerCase();return S.jenis.filter(function(x){return x.nama.toLowerCase()===n})[0]}
+function isiTxt(isi){return isi.map(function(x){return jNama(x.j)+" ×"+x.jml}).join(", ")}
+function isiUl(isi,nt){return (nt?"":thumbs(isi))+'<ul class="isi">'+isi.map(function(x){return '<li>'+esc(jNama(x.j))+' × '+x.jml+'</li>'}).join("")+'</ul>'}
+function sig(isi){return JSON.stringify(isi.map(function(x){return [x.j,x.jml]}).sort())}
+function jNav(){return '<div class="seg" style="margin-bottom:12px" role="group" aria-label="Sub menu jenis pesanan"><button class="'+(jsub==="jenis"?"on":"")+'" aria-pressed="'+(jsub==="jenis")+'" onclick="jsub=\'jenis\';render()">Jenis satuan</button><button class="'+(jsub==="paket"?"on":"")+'" aria-pressed="'+(jsub==="paket")+'" onclick="jsub=\'paket\';render()">Paket</button></div>'}
+
+function viewPaket(){
+  var h=jNav()+'<div class="tools"><button class="pri" onclick="editPaket()">Tambah paket</button></div>';
+  if(!S.paket.length)h+='<div class="empty">Belum ada paket. Klik Tambah paket untuk membuat paket beserta isinya.</div>';
+  PT.forEach(function(t){var l=S.paket.filter(function(p){return p.tipe===t}).sort(function(a,b){return a.harga-b.harga});if(!l.length)return;
+    h+='<div class="hg">'+t+' ('+l.length+')</div><div class="grid2">';
+    l.forEach(function(p){h+='<div class="card" style="display:block">'+pimg(p,true)+'<div class="top"><b>'+esc(p.nama)+'</b></div><div style="font-size:22px;font-weight:700;margin:6px 0 2px">'+rp(p.harga)+' <small style="font-size:13px;font-weight:400;color:var(--muted)">/ paket</small></div>'+isiUl(p.isi,!!p.img)+(p.cat?'<div class="meta">'+esc(p.cat)+'</div>':'')+'<div class="acts"><button onclick="editPaket(\''+p.id+'\')">Ubah</button></div></div>'});
+    h+='</div>'});
+  $("#main").innerHTML=h}
+function editPaket(id){var p=id?pk(id):{nama:"",tipe:"Paket Snack",harga:0,cat:"",isi:[]};PIMG=p.img||"";
+  PE={nama:p.nama,tipe:p.tipe,harga:p.harga,cat:p.cat||"",rows:p.isi.length?p.isi.map(function(x){return{n:jNama(x.j),jml:x.jml}}):[{n:"",jml:1}]};
+  openD('<h2>'+(id?"Ubah paket":"Tambah paket")+'</h2><label>Nama paket<input id="pe_nama" value="'+esc(PE.nama)+'" placeholder="Snack Box A"></label><div class="two"><label>Kelompok<select id="pe_tipe">'+PT.map(function(t){return '<option'+(t===PE.tipe?" selected":"")+'>'+t+'</option>'}).join("")+'</select></label><label>Harga paket (Rp)<input id="pe_hg" inputmode="numeric" value="'+fm(PE.harga)+'" oninput="fmtIn(this)"></label></div><div class="hint" style="margin-top:12px">Gambar paket (disarankan foto yang memperlihatkan semua isi paket)</div><div id="pe_prev" style="margin-top:6px"></div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" onclick="document.getElementById(\'pe_file\').click()">Pilih gambar</button><button type="button" id="pe_del" class="dng" onclick="PIMG=\'\';prevP()">Hapus gambar</button></div><input id="pe_file" type="file" accept="image/*" hidden onchange="pickImgP(this)"><p class="hint" style="margin-top:12px">Isi paket: jenis pesanan dan jumlah per paket</p><div id="pe_rows"></div><datalist id="dl_pj">'+S.jenis.map(function(j){return '<option value="'+esc(j.nama)+'">'+esc(j.kat)+'</option>'}).join("")+'</datalist><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button onclick="peAdd()">Tambah isi</button><button onclick="peHit()">Hitung harga dari isi</button></div><p class="hint" id="pe_sum"></p><label>Catatan<input id="pe_ct" value="'+esc(PE.cat)+'"></label><div class="foot">'+(id?'<button class="dng" onclick="delPaket(\''+id+'\')">Hapus</button>':'')+'<button onclick="closeD()">Batal</button><button class="pri" onclick="savePaket(\''+(id||"")+'\')">Simpan</button></div>');
+  $("#dlg").style.width="min(560px,94vw)";peRows();prevP()}
+function peRows(){var h="";PE.rows.forEach(function(r,i){h+='<div class="ir2"><input list="dl_pj" placeholder="Jenis pesanan" value="'+esc(r.n)+'" oninput="PE.rows['+i+'].n=this.value" aria-label="Jenis pesanan"><input inputmode="numeric" value="'+fm(r.jml)+'" oninput="fmtIn(this);peJ('+i+',this.value)" aria-label="Jumlah"><button class="dng" onclick="peDel('+i+')" aria-label="Hapus isi">✕</button></div>'});$("#pe_rows").innerHTML=h}
+function peJ(i,v){PE.rows[i].jml=parseInt(String(v).replace(/\D/g,""),10)||0}
+function peAdd(){PE.rows.push({n:"",jml:1});peRows()}
+function peDel(i){if(PE.rows.length>1)PE.rows.splice(i,1);peRows()}
+function peHit(){var t=0;PE.rows.forEach(function(r){var j=jByName(r.n);if(j)t+=j.harga*r.jml});$("#pe_hg").value=fm(t);$("#pe_sum").textContent="Harga dihitung dari harga satuan isi: "+rp(t)+". Anda boleh mengubahnya."}
+function savePaket(id){var nm=$("#pe_nama").value.trim();if(!nm){$("#pe_nama").focus();return}
+  var bad=[],isi=[];PE.rows.filter(function(r){return r.n.trim()&&r.jml>0}).forEach(function(r){var j=jByName(r.n);if(!j)bad.push(r.n.trim());else isi.push({j:j.id,jml:r.jml})});
+  if(bad.length){$("#pe_sum").textContent="Jenis belum ada di daftar: "+bad.join(", ")+". Tambahkan dulu di Jenis satuan.";return}
+  if(!isi.length){$("#pe_sum").textContent="Isi paket minimal satu jenis pesanan.";return}
+  var p=id?pk(id):{id:uid()},oi=p.img;p.nama=nm;p.img=PIMG;p.tipe=$("#pe_tipe").value;p.harga=num("pe_hg");p.cat=$("#pe_ct").value.trim();p.isi=isi;
+  if(!id)S.paket.push(p);
+  if(!save()){if(id)p.img=oi;else S.paket.pop();$("#pe_sum").textContent="Penyimpanan perangkat penuh. Gambar terlalu besar atau terlalu banyak, coba hapus gambar lain.";return}
+  closeD();render()}
+function delPaket(id){ask("Hapus paket ini?",function(){S.paket=S.paket.filter(function(p){return p.id!==id});save();render()})}
+
+function pilihPaket(id){var p=pk(id);PK={id:id,isi:p.isi.map(function(x){return{j:x.j,jml:x.jml}}),qty:1};
+  openD('<h2>Atur paket: '+esc(p.nama)+'</h2>'+pimg(p,false)+'<p class="hint">Harga dasar '+rp(p.harga)+' per paket. Ubah jumlah atau isi, harga akan menyesuaikan.</p><div id="pk_rows"></div><datalist id="dl_pk">'+S.jenis.map(function(j){return '<option value="'+esc(j.nama)+'">'+esc(j.kat)+'</option>'}).join("")+'</datalist><div style="display:flex;gap:6px;margin-top:8px"><input id="pk_add" list="dl_pk" placeholder="Tambah isi (jenis pesanan)" aria-label="Tambah isi" style="flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><button onclick="pkAdd()">Tambah</button></div><label>Jumlah paket<input id="pk_q" inputmode="numeric" value="1" oninput="fmtIn(this);PK.qty=Math.max(1,num(\'pk_q\'));pkCalc()"></label><div class="pksum" id="pk_sum" aria-live="polite"></div><div class="foot"><button onclick="closeD()">Batal</button><button class="pri" onclick="pkOrder()">Buat orderan</button></div>');
+  $("#dlg").style.width="min(560px,94vw)";pkRows()}
+function pkRows(){var h="";
+  PK.isi.forEach(function(x,i){h+='<div class="pkr"><div><b>'+esc(jNama(x.j))+'</b><div class="hint" style="margin:0">'+rp(hj(x.j))+' / satuan</div></div><div class="stp"><button onclick="pkQ('+i+',-1)" aria-label="Kurangi">−</button><b>'+x.jml+'</b><button onclick="pkQ('+i+',1)" aria-label="Tambah">+</button></div><button class="dng" onclick="pkDel('+i+')" aria-label="Hapus isi">✕</button></div>'});
+  if(!PK.isi.length)h='<p class="hint">Isi paket kosong. Tambahkan minimal satu jenis.</p>';
+  $("#pk_rows").innerHTML=h;pkCalc()}
+function pkQ(i,d){PK.isi[i].jml=Math.max(1,PK.isi[i].jml+d);pkRows()}
+function pkDel(i){PK.isi.splice(i,1);pkRows()}
+function pkAdd(){var n=$("#pk_add").value,j=jByName(n);
+  if(!j){$("#pk_sum").textContent="Jenis \""+n.trim()+"\" belum ada di daftar jenis pesanan.";return}
+  var e=PK.isi.filter(function(x){return x.j===j.id})[0];if(e)e.jml++;else PK.isi.push({j:j.id,jml:1});$("#pk_add").value="";pkRows()}
+function pkHarga(){var p=pk(PK.id),m={},d=0;p.isi.forEach(function(x){m[x.j]=x.jml});
+  PK.isi.forEach(function(x){d+=(x.jml-(m[x.j]||0))*hj(x.j);delete m[x.j]});
+  Object.keys(m).forEach(function(k){d-=m[k]*hj(k)});
+  return{base:p.harga,d:d,h:Math.max(0,p.harga+d)}}
+function pkCalc(){var r=pkHarga(),q=PK.qty;$("#pk_sum").innerHTML='Harga dasar '+rp(r.base)+'<br>Penyesuaian isi '+(r.d>=0?"+":"-")+rp(Math.abs(r.d))+'<br><b>Harga per paket '+rp(r.h)+'</b><br><b>Total '+rp(r.h*q)+'</b> ('+fm(q)+' paket)'}
+function pkOrder(){if(!PK.isi.length){$("#pk_sum").textContent="Isi paket kosong. Tambahkan minimal satu jenis.";return}
+  var p=pk(PK.id),r=pkHarga(),custom=sig(PK.isi)!==sig(p.isi);
+  var it={nama:p.nama+(custom?" (custom)":""),jml:Math.max(1,PK.qty),harga:r.h,isi:isiTxt(PK.isi)};
+  closeD();editOrd("","",[it])}
+
+function paketCard(p){return '<div class="card" style="display:block">'+pimg(p,true)+'<div class="top"><b>'+esc(p.nama)+'</b><span class="badge">'+esc(p.tipe)+'</span></div><div style="font-size:22px;font-weight:700;margin:6px 0 2px">'+rp(p.harga)+' <small style="font-size:13px;font-weight:400;color:var(--muted)">/ paket</small></div>'+isiUl(p.isi,!!p.img)+(p.cat?'<div class="meta">'+esc(p.cat)+'</div>':'')+'<div class="acts"><button class="pri" onclick="pilihPaket(\''+p.id+'\')">Pilih dan atur isi</button></div></div>'}
+function katRes(){var h="",P=S.paket.slice();
+  if(cf==="Nominal Harga"){
+    if(!bud)h='<div class="empty">Ketik nominal harga di atas untuk melihat paket yang tersedia.</div>';
+    else{var ex=P.filter(function(p){return p.harga===bud});
+      if(ex.length)h='<div class="hg">Paket '+rp(bud)+' ('+ex.length+')</div><div class="grid2">'+ex.map(function(p){return paketCard(p)}).join("")+'</div>';
+      else{P.sort(function(a,b){return Math.abs(a.harga-bud)-Math.abs(b.harga-bud)||a.harga-b.harga});P=P.slice(0,3);
+        h=P.length?'<p class="hint">Tidak ada paket tepat '+rp(bud)+'. Ini yang harganya paling dekat:</p><div class="grid2">'+P.map(function(p){return paketCard(p)}).join("")+'</div>':'<div class="empty">Belum ada paket. Tambahkan di menu Jenis pesanan, sub menu Paket.</div>'}}
+    $("#katres").innerHTML=h;selBar();return}
+  if(cf!=="semua")P=P.filter(function(p){return p.tipe===cf});
+  P.sort(function(a,b){return a.harga-b.harga});
+  h+='<div class="hg">Paket ('+P.length+')</div>'+(P.length?'<div class="grid2">'+P.map(function(p){return paketCard(p)}).join("")+'</div>':'<div class="empty">Belum ada paket di kelompok ini. Tambahkan di menu Jenis pesanan, sub menu Paket.</div>');
+  var L=S.jenis.slice();
+  if(cf!=="semua"){var k=TK[cf];L=L.filter(function(j){return j.kat===k});L.sort(function(a,b){return a.nama.localeCompare(b.nama)})}
+  else L.sort(function(a,b){return KAT.indexOf(a.kat)-KAT.indexOf(b.kat)||a.nama.localeCompare(b.nama)});
+  h+='<div class="hg">Jenis satuan ('+L.length+')</div>';
+  if(!L.length)h+='<div class="empty">Tidak ada jenis satuan di kelompok ini.</div>';
+  else{h+='<div class="grid2">';
+    L.forEach(function(j){var on=SEL.indexOf(j.id)>-1,ms=S.mitra.filter(function(m){return (m.jenis||[]).indexOf(j.id)>-1}).length;
+      h+='<div class="card" style="display:block">'+(j.img?'<img class="cimg" src="'+j.img+'" alt="">':'')+'<div class="top"><b>'+esc(j.nama)+'</b><span class="badge">'+esc(j.kat)+'</span></div><div style="font-size:22px;font-weight:700;margin:6px 0 2px">'+rp(j.harga)+' <small style="font-size:13px;font-weight:400;color:var(--muted)">/ '+esc(j.satuan||"unit")+'</small></div><div class="meta">'+(j.cat?esc(j.cat)+' · ':'')+ms+' mitra tersedia</div><div class="acts"><button class="'+(on?"pri":"")+'" aria-pressed="'+on+'" onclick="togSel(\''+j.id+'\')">'+(on?"✓ Dipilih":"Pilih")+'</button></div></div>'});
+    h+='</div>'}
+  $("#katres").innerHTML=h;selBar()}
+
+var JIMG="";
+function thumb(j){return j.img?'<img class="tn" src="'+j.img+'" alt="">':'<span class="tn ph" aria-hidden="true">'+esc((j.nama||"?").charAt(0).toUpperCase())+'</span>'}
+function thumbs(isi){var l=isi.map(function(x){return jn(x.j)}).filter(function(j){return j&&j.img}).slice(0,6);
+  return l.length?'<div class="ths">'+l.map(function(j){return '<img class="tn sm" src="'+j.img+'" alt="'+esc(j.nama)+'">'}).join("")+'</div>':""}
+function prevImg(){$("#j_prev").innerHTML=JIMG?'<img class="pv" src="'+JIMG+'" alt="Pratinjau gambar">':'<div class="pv ph">Belum ada gambar</div>';$("#j_del").hidden=!JIMG}
+function pickImg(inp){var f=inp.files[0];inp.value="";if(!f)return;
+  if(!/^image\//.test(f.type)){$("#j_hint").textContent="File harus berupa gambar.";return}
+  var r=new FileReader();
+  r.onload=function(){var im=new Image();
+    im.onload=function(){var m=480,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      JIMG=c.toDataURL("image/jpeg",0.72);prevImg();$("#j_hint").textContent=""};
+    im.onerror=function(){$("#j_hint").textContent="Gambar tidak bisa dibaca. Coba file lain."};
+    im.src=r.result};
+  r.onerror=function(){$("#j_hint").textContent="File tidak bisa dibaca."};
+  r.readAsDataURL(f)}
+
+var PIMG="";
+function shrink(f,max,q,ok,bad){var r=new FileReader();
+  r.onload=function(){var im=new Image();
+    im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      ok(c.toDataURL("image/jpeg",q))};
+    im.onerror=bad;im.src=r.result};
+  r.onerror=bad;r.readAsDataURL(f)}
+function pickImgP(inp){var f=inp.files[0];inp.value="";if(!f)return;
+  if(!/^image\//.test(f.type)){$("#pe_sum").textContent="File harus berupa gambar.";return}
+  shrink(f,960,0.78,function(u){PIMG=u;prevP();$("#pe_sum").textContent=""},function(){$("#pe_sum").textContent="Gambar tidak bisa dibaca. Coba file lain."})}
+function prevP(){$("#pe_prev").innerHTML=PIMG?'<img class="ppv" src="'+PIMG+'" alt="Pratinjau gambar paket">':'<div class="ppv ph">Belum ada gambar paket</div>';$("#pe_del").hidden=!PIMG}
+function pimg(p,zoom){if(!p.img)return "";
+  var im='<img class="pimg" src="'+p.img+'" alt="Gambar paket '+esc(p.nama)+': '+esc(isiTxt(p.isi))+'">';
+  return zoom?'<button class="zb" onclick="zoomP(\''+p.id+'\')" aria-label="Perbesar gambar paket '+esc(p.nama)+'">'+im+'</button>':'<div class="zb">'+im+'</div>'}
+function zoomP(id){var p=pk(id);
+  openD('<h2>'+esc(p.nama)+'</h2><img class="zimg" src="'+p.img+'" alt="Gambar paket '+esc(p.nama)+'"><p class="hint">Isi: '+esc(isiTxt(p.isi))+'</p><div class="foot"><button class="pri" onclick="closeD()">Tutup</button></div>');
+  $("#dlg").style.width="min(760px,96vw)"}
+
+function openD(h){$("#dlg").style.width="";$("#dlg").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()}
+function closeD(){$("#dlg").close()}
+function num(id){return parseInt($("#"+id).value.replace(/\D/g,""),10)||0}
+function ask(msg,yes){openD('<h2>Konfirmasi</h2><p>'+esc(msg)+'</p><div class="foot"><button onclick="closeD()">Batal</button><button class="pri" id="ask_y">Lanjutkan</button></div>');$("#ask_y").onclick=function(){closeD();yes()}}
+
+function starIn(k){var h='<div class="sin" role="radiogroup" aria-label="'+k+'">';for(var i=1;i<=5;i++)h+='<button type="button" class="sb'+(i<=R[k]?" on":"")+'" role="radio" aria-checked="'+(i===R[k])+'" aria-label="'+i+' bintang" onclick="setR(\''+k+'\','+i+')">★</button>';return h+'</div>'}
+function setR(k,i){R[k]=R[k]===i?0:i;$("#st_"+k).innerHTML=starIn(k)}
+function editMitra(id){var m=id?mt(id):{nama:"",kat:fk==="semua"?"Makanan":fk,wa:"",alamat:"",rasa:0,respon:0,harga:0,cat:""};
+  R={rasa:m.rasa,respon:m.respon,harga:m.harga};
+  openD('<h2>'+(id?"Ubah mitra":"Tambah mitra")+'</h2><label>Nama mitra<input id="f_nama" value="'+esc(m.nama)+'"></label><div class="two"><label>Kategori<select id="f_kat">'+katOpts(m.kat)+'</select></label><label>No. WhatsApp<input id="f_wa" inputmode="tel" placeholder="08123456789" value="'+esc(m.wa)+'"></label></div><label>Alamat<input id="f_al" value="'+esc(m.alamat)+'"></label>'+jChecks(m.jenis||[])+
+  '<div class="rrow"><span>Rasa</span><span id="st_rasa">'+starIn("rasa")+'</span></div><div class="rrow"><span>Respon</span><span id="st_respon">'+starIn("respon")+'</span></div><div class="rrow"><span>Harga <small>(5 = termurah)</small></span><span id="st_harga">'+starIn("harga")+'</span></div><p class="hint">Klik bintang yang sama sekali lagi untuk mengosongkan nilai.</p>'+
+  '<label>Catatan<input id="f_ct" value="'+esc(m.cat)+'"></label><div class="foot">'+(id?'<button class="dng" onclick="delMitra(\''+id+'\')">Hapus</button>':'')+'<button onclick="closeD()">Batal</button><button class="pri" onclick="saveMitra(\''+(id||"")+'\')">Simpan</button></div>')}
+function saveMitra(id){var nm=$("#f_nama").value.trim();if(!nm){$("#f_nama").focus();return}
+  var wv=$("#f_wa").value.trim();if(wv&&wv.replace(/\D/g,"").length<9){$("#f_wa").style.borderColor="var(--dng)";$("#f_wa").focus();return}
+  var m=id?mt(id):{id:uid()};m.nama=nm;m.kat=$("#f_kat").value;m.wa=$("#f_wa").value.trim();m.alamat=$("#f_al").value.trim();m.rasa=R.rasa;m.respon=R.respon;m.harga=R.harga;m.cat=$("#f_ct").value.trim();m.jenis=Array.prototype.map.call(document.querySelectorAll("#f_jenis input:checked"),function(x){return x.value});
+  if(!id)S.mitra.push(m);save();closeD();render()}
+function delMitra(id){var n=S.pes.filter(function(p){return p.mitra===id}).length;
+  ask("Hapus mitra ini?"+(n?" "+n+" pesanan yang terkait akan menjadi tanpa mitra.":""),function(){S.pes.forEach(function(p){if(p.mitra===id)p.mitra=""});S.mitra=S.mitra.filter(function(m){return m.id!==id});save();render()})}
+
+function editPes(id){var p=id?ps(id):{nama:"",kat:fk==="semua"?"Makanan":fk,mitra:"",jml:1,harga:0,tgl:today(),cat:""};
+  openD('<h2>'+(id?"Ubah pesanan":"Tambah pesanan")+'</h2><label>Jenis pesanan<input id="p_nama" list="dl_jenis" oninput="pickJ()" placeholder="Ketik atau pilih dari jenis pesanan" value="'+esc(p.nama)+'"></label><datalist id="dl_jenis">'+S.jenis.map(function(j){return '<option value="'+esc(j.nama)+'">'+esc(j.kat)+'</option>'}).join("")+'</datalist><div class="two"><label>Kategori<select id="p_kat">'+katOpts(p.kat)+'</select></label><label>Tanggal<input id="p_tgl" type="date" value="'+esc(p.tgl)+'"></label></div><label>Mitra<select id="p_mt"><option value="">Belum dipilih</option>'+S.mitra.map(function(m){return '<option value="'+m.id+'"'+(m.id===p.mitra?" selected":"")+'>'+esc(m.nama)+'</option>'}).join("")+'</select></label>'+
+  '<div class="two"><label>Jumlah<input id="p_jml" inputmode="numeric" oninput="fmtIn(this)" value="'+fm(p.jml)+'"></label><label>Harga satuan (Rp)<input id="p_hg" inputmode="numeric" oninput="fmtIn(this)" value="'+fm(p.harga)+'"></label></div><label>Catatan<input id="p_ct" value="'+esc(p.cat)+'"></label><div class="foot">'+(id?'<button class="dng" onclick="delPes(\''+id+'\')">Hapus</button>':'')+'<button onclick="closeD()">Batal</button><button class="pri" onclick="savePes(\''+(id||"")+'\')">Simpan</button></div>')}
+function savePes(id){var nm=$("#p_nama").value.trim();if(!nm){$("#p_nama").focus();return}
+  var p=id?ps(id):{id:uid()};p.nama=nm;p.kat=$("#p_kat").value;p.tgl=$("#p_tgl").value;p.mitra=$("#p_mt").value;p.jml=Math.max(1,num("p_jml"));p.harga=num("p_hg");p.cat=$("#p_ct").value.trim();
+  if(!S.jenis.some(function(j){return j.kat===p.kat&&j.nama.toLowerCase()===nm.toLowerCase()}))S.jenis.push({id:uid(),nama:nm,kat:p.kat,satuan:"porsi",harga:p.harga,cat:""});
+  if(!id)S.pes.push(p);save();closeD();render()}
+function delPes(id){ask("Hapus pesanan ini?",function(){S.pes=S.pes.filter(function(p){return p.id!==id});save();render()})}
+render();
+</script>
+</body>
+</html>
